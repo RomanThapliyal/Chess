@@ -152,7 +152,7 @@ int main(){
         if(game.getTurn()==Color::Black && uiState==UIState::Chess){
             std::vector<Move> legalMoves=game.getAllLegalMoves();
             if(!legalMoves.empty()){
-                Move bestMove=ai.findBestMove(game,legalMoves,4);
+                Move bestMove=ai.findBestMove(game,legalMoves,5);
                 game.makeMove(bestMove);
             }
         }

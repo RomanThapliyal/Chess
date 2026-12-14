@@ -25,3 +25,8 @@ inline bool operator==(const Piece& a,const Piece& b)
 {
     return a.type==b.type && a.color==b.color;
 }
+
+inline bool operator!=(const Piece& a,const Piece& b)
+{
+    return !(a==b);
+}

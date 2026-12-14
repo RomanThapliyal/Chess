@@ -101,14 +101,27 @@ void Board::setCastlingRight(Color color, CastlingSide side, bool value){
     }
 }
 
+const Square getKingSquare(Color color);
+void setKingSquare(Color color, const Square& square);
+
 Position Board::getPosition() const{
     Position position;
     position.castlingRights=castlingRights;
     position.enPassantTarget=enPassantTarget;
+    position.blackKingSquare;
+    position.whiteKingSquare;
     
     for(int row=0;row<SIZE;row++){
         for(int col=0;col<SIZE;col++){
             position.squares[row][col]=squares[row][col];
+            if(squares[row][col].type==PieceType::King){
+                if(squares[row][col].color==Color::White){
+                    position.whiteKingSquare={row,col};
+                }
+                else{
+                    position.blackKingSquare={row,col};
+                }
+            }
         }
     }
     return position;

@@ -11,5 +11,7 @@ struct Position
     Color turn;
     std::optional<Square> enPassantTarget;
 
+    Square whiteKingSquare;
+    Square blackKingSquare;
     CastlingRights castlingRights;
 };

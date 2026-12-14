@@ -27,11 +27,16 @@ class Board{
     bool canCastleOnSide(Color color, CastlingSide side) const;
     void setCastlingRight(Color color, CastlingSide side, bool value);
 
+    const Square getKingSquare(Color color);
+    void setKingSquare(Color color, const Square& square);
+
     Position getPosition() const;
 
     private:
     Piece squares[SIZE][SIZE];
     std::optional<Square> enPassantTarget;
+    Square whiteKingSquare;
+    Square blackKingSquare;
 
     CastlingRights castlingRights;
     
