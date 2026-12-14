@@ -31,7 +31,7 @@ Move ChessAi::findBestMove(ChessGame& game, const std::vector<Move>& legalMoves,
     Move bestMoveBlack;
     for(const Move& move:legalMoves){
         game.makeMove(move);
-        int score = alphaBeta(game,depth-1,INT_MIN,INT_MAX);
+        int score = alphaBeta(game, depth-1,aiColor==Color::White ? maxPoints : INT_MIN,aiColor==Color::Black ? minPoints : INT_MAX);
         if(maxPoints<score){
             maxPoints=score;
             bestMoveWhite=move;
@@ -80,6 +80,7 @@ int ChessAi::miniMax(ChessGame& game, int depth){
 
 int ChessAi::alphaBeta(ChessGame& game, int depth, int alpha, int beta){
     if(depth==0) return evaluate(game.getBoard());
+
     
     std::vector<Move> legalMoves=game.getAllLegalMoves();
     if(legalMoves.empty()){
@@ -100,11 +101,11 @@ int ChessAi::alphaBeta(ChessGame& game, int depth, int alpha, int beta){
         for(auto& move:legalMoves){
             game.makeMove(move);
             int score = alphaBeta(game,depth-1,alpha,beta);
-            thoughtLog.push_back(
+            /*thoughtLog.push_back(
                 "Depth " + std::to_string(depth) +
                 ": considered " + moveToString(move) +
                 " -> score " + std::to_string(score)
-            );
+            );*/
             game.undoMove();
             bestScore = std::max(score,bestScore);
             alpha = std::max(alpha,bestScore);
@@ -118,11 +119,11 @@ int ChessAi::alphaBeta(ChessGame& game, int depth, int alpha, int beta){
         for(auto& move:legalMoves){
             game.makeMove(move);
             int score = alphaBeta(game,depth-1,alpha,beta);
-            thoughtLog.push_back(
+            /*thoughtLog.push_back(
                 "Depth " + std::to_string(depth) +
                 ": considered " + moveToString(move) +
                 " -> score " + std::to_string(score)
-            );
+            );*/
             game.undoMove();
             bestScore = std::min(score,bestScore);
             beta = std::min(beta,bestScore);

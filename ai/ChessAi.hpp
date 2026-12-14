@@ -9,7 +9,7 @@ class ChessAi{
     int alphaBeta(ChessGame& game, int depth, int alpha, int beta);
 
     private:
-    std::vector<std::string> thoughtLog;
+    //std::vector<std::string> thoughtLog;
     int getPointsOf(const Piece& piece);
     int getPointForTable(const Piece& piece, Square sq);
     std::string moveToString(const Move& move);
